@@ -1,0 +1,187 @@
+#-----------DOCTORS----------------
+#api call for list doctors
+GET http://127.0.0.1:8000/doctors/
+Accept: application/json
+
+#api call for creating
+###
+POST http://127.0.0.1:8000/doctors/
+Content-Type: application/json
+
+{
+    "name":"anandhu",
+    "specialization":"urology",
+    "fee":300,
+    "qualification":"mbbs",
+    "email":"anandhu@gmail.com"
+}
+
+#api call for fetching 
+###
+GET http://127.0.0.1:8000/doctors/2/
+Accept: application/json
+
+#api call for updating
+###
+PUT http://127.0.0.1:8000/doctors/1/
+Content-Type: application/json
+
+
+{
+    "name": "yadhu",
+    "specialization": "oncology",
+    "fee": 550,
+    "qualification": "mbbs",
+    "email": "yadhu@gmail.com"
+}
+
+#api call for deleting
+###
+DELETE http://127.0.0.1:8000/doctors/3/
+Accept: application/json 
+
+#v2 endpoints
+
+# api call serializer
+###
+GET http://127.0.0.1:8000/v2/doctors/
+Accept: application/json
+Authorization: Basic superuser:superuser
+
+# create
+###
+POST http://127.0.0.1:8000/v2/doctors/
+Content-Type: application/json
+Authorization: Basic superuser:superuser
+
+{
+    "name":"abhinav",
+    "specialization":"uro",
+    "fee":300,
+    "qualification":"mbbs",
+    "email":"abhinav1@gmail.com"
+}
+
+#fetching
+###
+GET http://127.0.0.1:8000/v2/doctors/2/
+Accept: application/json
+Authorization: Basic superuser:superuser
+
+
+#api call for updating
+###
+PUT http://127.0.0.1:8000/v2/doctors/1/
+Content-Type: application/json
+Authorization: Basic superuser:superuser
+
+{
+    "name": "yadhu",
+    "specialization": "oncology",
+    "fee": -650,
+    "qualification": "mbbs",
+    "email": "yadhu1@gmail.com"
+}
+
+#api call for deleting
+###
+DELETE http://127.0.0.1:8000/v2/doctors/4/
+Accept: application/json 
+Authorization: Basic superuser:superuser
+
+#api call for user
+###
+POST http://127.0.0.1:8000/v2/admin-register/
+Content-Type: application/json
+
+{
+    "username":"superuser",
+    "email":"superuser123@gmail.com",
+    "password":"superuser"
+    
+}
+
+
+#appointment api call-----
+
+#api call for list
+###
+GET http://127.0.0.1:8000/appointments/
+Accept: application/json
+
+#api call for booking an appointmnt
+###
+POST http://127.0.0.1:8000/appointments/
+Content-Type: application/json
+
+{
+  "patient_name":"tom",
+  "phone":9867543210,
+  "doctor":2,
+  "appointment_date":"2026-10-5",
+  "problem":"weezing"
+}
+
+
+#======v2 endpoints=======
+
+#api call to add new user
+###
+POST http://127.0.0.1:8000/v2/booking/signup/
+Content-Type: application/json
+
+{
+    "username":"user",
+    "email":"user@gmail.com",
+    "password":"Password@123"
+}
+
+#api call for list appointmnts
+###
+GET http://127.0.0.1:8000/v2/booking/appointments/ 
+Accept: application/json 
+Authorization: Basic user:Password@123
+
+#api call for create appointmnts
+###
+POST http://127.0.0.1:8000/v2/booking/appointments/  
+Content-Type: application/json
+Authorization: Basic user:Password@123
+
+{
+  "patient_name":"nivin",
+  "phone":9867323240,
+  "doctor":2,
+  "appointment_date":"2026-10-10",
+  "problem":"fever"
+}
+
+#api call for fetching appointmnt
+###
+GET http://127.0.0.1:8000/v2/booking/appointments/2/ 
+Accept: application/json
+Authorization: Basic user:Password@123
+
+#api call for updating
+###
+PUT http://127.0.0.1:8000/v2/booking/appointments/3/ 
+Content-Type: application/json
+Authorization: Basic user:Password@123
+
+{
+  "id": 1,
+  "patient_name": "tom jhon",
+  "phone": "9867543210",
+  "appointment_date": "2026-10-14",
+  "token_number": 1,
+  "appointment_time": null,
+  "problem": "weezing",
+  "created_at": "2026-10-04T14:12:50.875406Z",
+  "doctor": 2
+}
+
+#api call for delete
+###
+DELETE http://127.0.0.1:8000/v2/booking/appointments/1/ 
+Accept: application/json
+Authorization: Basic user:Password@123
